@@ -30,7 +30,7 @@ export class ContactComponent implements OnInit{
     if (this.myForm.valid) {
       const formData = this.myForm.value;
 
-      emailjs.send('service_luj3gqf', 'template_t103b7s', formData, {publicKey: 'dSf8dyVz5eLf5UM8-'})
+      emailjs.send('service_luj3gqf', 'template_t103b7s', formData, {publicKey: 'dSf8dyVz5eLf5UM8-',})
       .then((response) => {
           console.log('Email sent successfully:', response);
           this.alertMessage = 'Email sent successfully';
@@ -43,6 +43,8 @@ export class ContactComponent implements OnInit{
           this.alertType = 'danger';
           this.showAlert = true;
       });
+
+      
     } 
     else 
     {
