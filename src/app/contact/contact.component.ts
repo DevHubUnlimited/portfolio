@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Title } from '@angular/platform-browser';
-import emailjs from 'emailjs-com';
+import emailjs from '@emailjs/browser';
 
 @Component({
   selector: 'app-contact',
@@ -30,8 +30,8 @@ export class ContactComponent implements OnInit{
     if (this.myForm.valid) {
       const formData = this.myForm.value;
 
-      emailjs.send('service_luj3gqf', 'template_t103b7s', formData, 'dSf8dyVz5eLf5UM8-')
-        .then((response) => {
+      emailjs.send('service_luj3gqf', 'template_t103b7s', formData, {publicKey: 'dSf8dyVz5eLf5UM8-'})
+      .then((response) => {
           console.log('Email sent successfully:', response);
           this.alertMessage = 'Email sent successfully';
           this.alertType = 'success';
